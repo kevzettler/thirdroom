@@ -10,3 +10,6 @@ coverage
 src/scripting/build/scripting-runtime.wat
 docs/.vitepress/cache
 docs/websg-js
+# Generated local review caches
+**/__pycache__/
+*.pyc

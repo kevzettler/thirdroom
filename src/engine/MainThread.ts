@@ -1,3 +1,5 @@
+import { appReviewSize } from "./diagnostics/AppReviewSize";
+import { createAppReviewBuffer } from "./diagnostics/AppReviewProbe";
 import { getGPUTier } from "detect-gpu";
 
 import GameWorker from "./GameWorker?worker";
@@ -23,6 +25,7 @@ import { createInputRingBuffer, InputRingBuffer } from "./common/InputRingBuffer
 
 export interface MainContext extends ConsumerThreadContext {
   useOffscreenCanvas: boolean;
+  appReviewBuffer?: SharedArrayBuffer;
   mainToGameTripleBufferFlags: Uint8Array;
   gameToMainTripleBufferFlags: Uint8Array;
   canvas: HTMLCanvasElement;
@@ -116,6 +119,13 @@ export async function MainThread(canvas: HTMLCanvasElement) {
         update: () => {},
       };
 
+  const appReviewBuffer = new URLSearchParams(location.search).get("appReview") === "1" ? createAppReviewBuffer() : undefined;
+  if (appReviewBuffer && new URLSearchParams(location.search).has("reviewWidth")) {
+    const size = appReviewSize(canvas.clientWidth, canvas.clientHeight, true, location.search);
+    const displayWidth = Math.min(window.innerWidth, window.innerHeight * size.width / size.height);
+    canvas.style.width = `${displayWidth}px`;
+    canvas.style.height = `${displayWidth * size.height / size.width}px`;
+  }
   const inputRingBuffer = createInputRingBuffer();
 
   const gameWorker = new GameWorker();
@@ -142,6 +152,7 @@ export async function MainThread(canvas: HTMLCanvasElement) {
     systems: mainThreadConfig.systems,
     modules: new Map(),
     useOffscreenCanvas,
+    appReviewBuffer,
     canvas,
     messageHandlers: new Map(),
     initialGameWorkerState: {},
@@ -187,6 +198,7 @@ export async function MainThread(canvas: HTMLCanvasElement) {
     Thread.Game,
     {
       type: WorkerMessageType.InitializeGameWorker,
+      appReviewBuffer,
       renderWorkerMessagePort: useOffscreenCanvas ? interWorkerMessageChannel.port1 : undefined,
       mainToGameTripleBufferFlags,
       gameToMainTripleBufferFlags,
@@ -200,6 +212,7 @@ export async function MainThread(canvas: HTMLCanvasElement) {
     Thread.Render,
     {
       type: WorkerMessageType.InitializeRenderWorker,
+      appReviewBuffer,
       gameWorkerMessageTarget: useOffscreenCanvas ? interWorkerMessageChannel.port2 : undefined,
       gameToRenderTripleBufferFlags,
       renderToGameTripleBufferFlags,

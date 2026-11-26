@@ -1,3 +1,5 @@
+import { appReviewQuality } from "../diagnostics/AppReviewQuality";
+import { appReviewSize } from "../diagnostics/AppReviewSize";
 import { defineModule, Thread } from "../module/module.common";
 import { MainContext } from "../MainThread";
 import {
@@ -17,7 +19,8 @@ export interface MainRendererModuleState {
 
 export const RendererModule = defineModule<MainContext, MainRendererModuleState>({
   name: rendererModuleName,
-  async create({ canvas, inputRingBuffer, useOffscreenCanvas, supportedXRSessionModes, quality }, { sendMessage }) {
+  async create({ canvas, inputRingBuffer, useOffscreenCanvas, supportedXRSessionModes, quality, appReviewBuffer }, { sendMessage }) {
+    const size = appReviewSize(canvas.clientWidth, canvas.clientHeight, !!appReviewBuffer, location.search);
     const canvasTarget = useOffscreenCanvas ? canvas.transferControlToOffscreen() : canvas;
 
     const statsBuffer = createRenderStatsBuffer();
@@ -27,10 +30,11 @@ export const RendererModule = defineModule<MainContext, MainRendererModuleState>
       RendererMessageType.InitializeRenderer,
       {
         canvasTarget: useOffscreenCanvas ? (canvasTarget as OffscreenCanvas) : undefined,
-        initialCanvasWidth: canvas.clientWidth,
-        initialCanvasHeight: canvas.clientHeight,
+        initialCanvasWidth: size.width,
+        initialCanvasHeight: size.height,
         supportedXRSessionModes,
         quality,
+        appReviewQuality: appReviewQuality(!!appReviewBuffer, location.search),
         statsBuffer,
         inputRingBuffer,
       },
@@ -42,15 +46,16 @@ export const RendererModule = defineModule<MainContext, MainRendererModuleState>
     };
   },
   init(ctx) {
+    const size = appReviewSize(ctx.canvas.clientWidth, ctx.canvas.clientHeight, !!ctx.appReviewBuffer, location.search);
     ctx.sendMessage(Thread.Render, {
       type: RendererMessageType.CanvasResize,
-      canvasWidth: ctx.canvas.clientWidth,
-      canvasHeight: ctx.canvas.clientHeight,
+      canvasWidth: size.width,
+      canvasHeight: size.height,
     });
     ctx.sendMessage(Thread.Game, {
       type: RendererMessageType.CanvasResize,
-      canvasWidth: ctx.canvas.clientWidth,
-      canvasHeight: ctx.canvas.clientHeight,
+      canvasWidth: size.width,
+      canvasHeight: size.height,
     });
     return createDisposables([registerResizeEventHandler(ctx)]);
   },
@@ -58,15 +63,16 @@ export const RendererModule = defineModule<MainContext, MainRendererModuleState>
 
 const registerResizeEventHandler = (ctx: MainContext) => {
   function onResize() {
+    const size = appReviewSize(ctx.canvas.clientWidth, ctx.canvas.clientHeight, !!ctx.appReviewBuffer, location.search);
     ctx.sendMessage(Thread.Render, {
       type: RendererMessageType.CanvasResize,
-      canvasWidth: ctx.canvas.clientWidth,
-      canvasHeight: ctx.canvas.clientHeight,
+      canvasWidth: size.width,
+      canvasHeight: size.height,
     });
     ctx.sendMessage(Thread.Game, {
       type: RendererMessageType.CanvasResize,
-      canvasWidth: ctx.canvas.clientWidth,
-      canvasHeight: ctx.canvas.clientHeight,
+      canvasWidth: size.width,
+      canvasHeight: size.height,
     });
   }
 

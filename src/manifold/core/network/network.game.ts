@@ -32,7 +32,7 @@ import {
 import { NetworkAction } from "./NetworkAction";
 import { registerInboundMessageHandler } from "./inbound.game";
 import { dequeueNetworkRingBuffer, NetworkRingBuffer } from "./RingBuffer";
-import { ExitWorldMessage, ThirdRoomMessageType } from "../../plugins/thirdroom/thirdroom.common";
+import { ExitWorldMessage, ThirdRoomMessageType } from "../../plugins/world-loader/world-loader.common";
 import { getRemoteResource } from "../resource/resource.game";
 import { RemoteNode, removeObjectFromWorld } from "../resource/RemoteResources";
 import { Networked, Owned } from "./NetworkComponents";

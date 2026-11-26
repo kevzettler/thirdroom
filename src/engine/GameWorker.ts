@@ -1,3 +1,5 @@
+import { attachAppReview } from "./diagnostics/AppReviewProbe";
+import { recordGameReview } from "./diagnostics/GameReviewSystem";
 import { addEntity, createWorld } from "bitecs";
 
 import { maxEntities, tickRate } from "./config.common";
@@ -30,12 +32,14 @@ async function onInitMessage({ data }: MessageEvent) {
 workerScope.addEventListener("message", onInitMessage);
 
 async function onInit({
+  appReviewBuffer,
   renderWorkerMessagePort,
   mainToGameTripleBufferFlags,
   renderToGameTripleBufferFlags,
   gameToMainTripleBufferFlags,
   gameToRenderTripleBufferFlags,
 }: InitializeGameWorkerMessage) {
+  attachAppReview(appReviewBuffer, "game");
   const renderPort = renderWorkerMessagePort || workerScope;
 
   const world = createWorld<World>(maxEntities);
@@ -171,4 +175,5 @@ function update(ctx: GameContext) {
   for (let i = 0; i < ctx.systems.length; i++) {
     ctx.systems[i](ctx);
   }
+  recordGameReview(ctx);
 }

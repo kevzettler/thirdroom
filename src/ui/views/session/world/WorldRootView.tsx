@@ -20,7 +20,7 @@ export default function WorldRootView() {
   const [error, setError] = useState<Error>();
   const [navigatedWorld, setNavigatedWorld] = useState<World | null>(null);
   const setOverlayVisibility = useSetAtom(overlayVisibilityAtom);
-  const { loadAndEnterWorld, reloadWorld, exitWorld } = useWorldLoader();
+  const { ready, loadAndEnterWorld, reloadWorld, exitWorld } = useWorldLoader();
   const selectWorld = useSetAtom(overlayWorldAtom);
   const [worldId, reloadId] = useWorldPath();
   const setEditorEnabled = useSetAtom(editorEnabledAtom);
@@ -46,8 +46,10 @@ export default function WorldRootView() {
    * Handle loading and reloading
    */
   useEffect(() => {
+    if (!ready) return;
     exitWorld();
     if (navigatedWorld) {
+      setError(undefined);
       (async () => {
         try {
           await loadAndEnterWorld(navigatedWorld);
@@ -57,7 +59,7 @@ export default function WorldRootView() {
         }
       })();
     }
-  }, [navigatedWorld, reloadId, selectWorld, loadAndEnterWorld, exitWorld, setWorld]);
+  }, [ready, navigatedWorld, reloadId, selectWorld, loadAndEnterWorld, exitWorld, setWorld]);
 
   /**
    * Selects the world we are entered into for display in the overlay

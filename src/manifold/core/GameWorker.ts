@@ -1,3 +1,4 @@
+import { attachReviewBuffer, beforeReviewGameTick, recordReviewGameTick } from "./diagnostics/ReviewProbe";
 import { addEntity, createWorld } from "bitecs";
 
 import { maxEntities, tickRate } from "./config.common";
@@ -30,12 +31,14 @@ async function onInitMessage({ data }: MessageEvent) {
 workerScope.addEventListener("message", onInitMessage);
 
 async function onInit({
+  reviewBuffer,
   renderWorkerMessagePort,
   mainToGameTripleBufferFlags,
   renderToGameTripleBufferFlags,
   gameToMainTripleBufferFlags,
   gameToRenderTripleBufferFlags,
 }: InitializeGameWorkerMessage) {
+  attachReviewBuffer(reviewBuffer, "game");
   const renderPort = renderWorkerMessagePort || workerScope;
 
   const world = createWorld<World>(maxEntities);
@@ -163,6 +166,7 @@ function timeoutGameLoop(ctx: GameContext) {
 }
 
 function update(ctx: GameContext) {
+  beforeReviewGameTick();
   const now = performance.now();
   ctx.dt = (now - ctx.elapsed) / 1000;
   ctx.elapsed = now;
@@ -171,4 +175,5 @@ function update(ctx: GameContext) {
   for (let i = 0; i < ctx.systems.length; i++) {
     ctx.systems[i](ctx);
   }
+  recordReviewGameTick(now, ctx.tick);
 }

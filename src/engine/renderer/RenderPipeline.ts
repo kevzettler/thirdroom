@@ -1,3 +1,4 @@
+import { AppReviewQuality } from "../diagnostics/AppReviewQuality";
 import {
   Camera,
   FloatType,
@@ -66,7 +67,7 @@ export class RenderPipeline {
   directionalShadowMapSize?: Vector2;
   shadowMapSize?: Vector2;
 
-  constructor(private renderer: WebGLRenderer, private quality: RenderQuality) {
+  constructor(private renderer: WebGLRenderer, private quality: RenderQuality, private review?: AppReviewQuality) {
     const rendererSize = renderer.getSize(new Vector2());
 
     const target = new WebGLRenderTarget(rendererSize.width, rendererSize.height, {
@@ -74,7 +75,7 @@ export class RenderPipeline {
       magFilter: LinearFilter,
       format: RGBAFormat,
       encoding: sRGBEncoding,
-      samples: QualityMSAA[quality],
+      samples: review?.msaa === false ? 0 : QualityMSAA[quality],
       type: FloatType,
     });
 
@@ -122,7 +123,7 @@ export class RenderPipeline {
     // but we should provide a quality setting for GPUs with a high max anisotropy but limited overall resources.
     Texture.DEFAULT_ANISOTROPY = Math.min(renderer.capabilities.getMaxAnisotropy(), QualityAnisotropy[quality]);
 
-    this.renderer.shadowMap.enabled = quality >= RenderQuality.Medium;
+    this.renderer.shadowMap.enabled = review?.shadows !== false && quality >= RenderQuality.Medium;
     this.directionalShadowMapSize = QualityDirectionalShadowMapSize[quality];
     this.shadowMapSize = QualityShadowMapSize[quality];
   }
@@ -133,7 +134,7 @@ export class RenderPipeline {
   }
 
   render(scene: Scene, camera: PerspectiveCamera | OrthographicCamera, dt: number) {
-    if (this.renderer.xr.isPresenting || this.quality === RenderQuality.Low) {
+    if (this.renderer.xr.isPresenting || this.quality === RenderQuality.Low || this.review?.postprocessing === false) {
       this.renderer.render(scene, camera);
     } else {
       this.renderPass.scene = scene;

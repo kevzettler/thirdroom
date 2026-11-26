@@ -2,16 +2,16 @@ import { addComponent, defineComponent, defineQuery, Types } from "bitecs";
 import { mat4, vec3 } from "gl-matrix";
 import { radToDeg } from "three/src/math/MathUtils";
 
-import { addChild } from "../../engine/component/transform";
+import { addChild } from "../component/transform";
 import { getForwardVector, getPitch, getYaw } from "../common/math";
-import { GameContext } from "../../engine/GameTypes";
-import { defineModule, getModule, registerMessageHandler } from "../../engine/module/module.common";
-import { projectPerspective } from "../../engine/camera/camera.game";
-import { RendererModule } from "../../engine/renderer/renderer.game";
+import { GameContext } from "../GameTypes";
+import { defineModule, getModule, registerMessageHandler } from "../module/module.common";
+import { projectPerspective } from "../camera/camera.game";
+import { RendererModule } from "../renderer/renderer.game";
 import { NametagsEnableMessage, NametagsEnableMessageType } from "./nametags.common";
-import { ourPlayerQuery } from "../../engine/player/Player";
-import { getRemoteResource, tryGetRemoteResource } from "../../engine/resource/resource.game";
-import { RemoteNametag, RemoteNode } from "../../engine/resource/RemoteResources";
+import { ourPlayerQuery } from "../player/Player";
+import { getRemoteResource, tryGetRemoteResource } from "../resource/resource.game";
+import { RemoteNametag, RemoteNode } from "../resource/RemoteResources";
 
 type NametagState = {
   enabled: boolean;

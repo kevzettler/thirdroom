@@ -1,7 +1,7 @@
 import geckos from "@geckos.io/client";
 import { Channel } from "@geckos.io/client";
 
-import { exitWorld } from "../../plugins/thirdroom/thirdroom.main";
+import { exitWorld } from "../../plugins/world-loader/world-loader.main";
 import { setLocalMediaStream } from "../audio/audio.main";
 import { MainContext } from "../MainThread";
 import { addPeer, disconnect, hasPeer, removePeer, setHost } from "./network.main";

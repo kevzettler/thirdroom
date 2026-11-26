@@ -1,0 +1,97 @@
+{
+  "measurement": "actor callback timing; presentation unmeasured",
+  "samples": [
+    {
+      "file": "manifold-1000x439-2026-11-02.json",
+      "dimensions": {
+        "width": 1000,
+        "height": 439
+      },
+      "quality": 2,
+      "scenario": "baseline",
+      "seconds": 15.001580078125,
+      "renderCallbacks": 900,
+      "callbackHz": 59.99951248310474,
+      "intervalP99Ms": 17.820068359375,
+      "intervalMaxMs": 21.10498046875,
+      "over33_333": 0,
+      "cpuP99Ms": 3.269999995827675,
+      "simulationTicks": 937,
+      "drawCallsRange": [
+        145,
+        145
+      ]
+    },
+    {
+      "file": "manifold-1000x439-2026-11-02.json",
+      "dimensions": {
+        "width": 1000,
+        "height": 439
+      },
+      "quality": 2,
+      "scenario": "simulation-cpu-stall-2000ms",
+      "seconds": 15.001184814453126,
+      "renderCallbacks": 900,
+      "callbackHz": 60.00463962806843,
+      "intervalP99Ms": 17.880126953125,
+      "intervalMaxMs": 20.164794921875,
+      "over33_333": 0,
+      "cpuP99Ms": 4.2750000059604645,
+      "simulationTicks": 806,
+      "drawCallsRange": [
+        145,
+        145
+      ],
+      "stallMs": 2000.039794921875,
+      "renderCallbacksDuringStall": 120,
+      "simulationTickDuringStall": 6123,
+      "staleRenderCallbacksDuringStall": 120
+    },
+    {
+      "file": "manifold-2000x878-2026-11-02.json",
+      "dimensions": {
+        "width": 2000,
+        "height": 878
+      },
+      "quality": 2,
+      "scenario": "baseline",
+      "seconds": 15.00168505859375,
+      "renderCallbacks": 623,
+      "callbackHz": 41.66044332965269,
+      "intervalP99Ms": 61.955078125,
+      "intervalMaxMs": 66.175048828125,
+      "over33_333": 191,
+      "cpuP99Ms": 2.6200000047683716,
+      "simulationTicks": 938,
+      "drawCallsRange": [
+        145,
+        145
+      ]
+    },
+    {
+      "file": "manifold-2000x878-2026-11-02.json",
+      "dimensions": {
+        "width": 2000,
+        "height": 878
+      },
+      "quality": 2,
+      "scenario": "simulation-cpu-stall-2000ms",
+      "seconds": 15.001824951171875,
+      "renderCallbacks": 626,
+      "callbackHz": 41.81102631239749,
+      "intervalP99Ms": 61.199951171875,
+      "intervalMaxMs": 66.009765625,
+      "over33_333": 190,
+      "cpuP99Ms": 3.030000001192093,
+      "simulationTicks": 812,
+      "drawCallsRange": [
+        145,
+        145
+      ],
+      "stallMs": 2000.02001953125,
+      "renderCallbacksDuringStall": 91,
+      "simulationTickDuringStall": 5733,
+      "staleRenderCallbacksDuringStall": 91
+    }
+  ]
+}

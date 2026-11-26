@@ -1,4 +1,4 @@
-import { InteractableType } from "../../engine/resource/schema";
+import { InteractableType } from "../../core/resource/schema";
 
 export const InteractionMessageType = "interaction";
 

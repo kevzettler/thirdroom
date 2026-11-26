@@ -153,6 +153,7 @@ export const RendererModule = defineModule<RenderContext, RendererModuleState>({
       quality,
       statsBuffer,
       inputRingBuffer,
+      appReviewQuality,
     } = await waitForMessage<InitializeRendererMessage>(Thread.Main, RendererMessageType.InitializeRenderer);
 
     patchShaderChunks();
@@ -237,7 +238,7 @@ export const RendererModule = defineModule<RenderContext, RendererModuleState>({
     return {
       needsResize: true,
       renderer,
-      renderPipeline: new RenderPipeline(renderer, quality),
+      renderPipeline: new RenderPipeline(renderer, quality, appReviewQuality),
       canvasWidth: initialCanvasWidth,
       canvasHeight: initialCanvasHeight,
       scenes: [],

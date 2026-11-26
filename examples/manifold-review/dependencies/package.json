@@ -1,0 +1,22 @@
+{
+  "private": true,
+  "name": "manifold-review-deps",
+  "version": "1.0.0",
+  "dependencies": {
+    "@dimforge/rapier3d-compat": "0.11.2",
+    "@thirdroom/ringbuffer": "0.0.1",
+    "@geckos.io/client": "2.3.2",
+    "detect-gpu": "5.0.13",
+    "events": "3.3.0",
+    "gl-matrix": "3.4.3",
+    "ktx-parse": "0.4.5",
+    "murmurhash-js": "1.0.0",
+    "yoga-wasm-web": "0.3.3",
+    "meshoptimizer": "0.18.1",
+    "three": "npm:@thirdroom/three@0.148.3",
+    "bitecs": "https://codeload.github.com/NateTheGreatt/bitECS/tar.gz/c53f23f51046bc6db0030c2d13b3cb736d3d525b",
+    "3d-tiles-renderer": "https://codeload.github.com/matrix-org/3DTilesRendererJS/tar.gz/0a24d695752f6e419d47cca0bbec0e8ba8f0af4c",
+    "assert": "2.0.0",
+    "react": "17.0.2"
+  }
+}

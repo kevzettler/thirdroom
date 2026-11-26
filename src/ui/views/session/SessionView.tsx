@@ -1,3 +1,4 @@
+import { AppReviewPanel } from "./AppReviewPanel";
 import { useEffect, useRef } from "react";
 import { Outlet } from "react-router-dom";
 import { DndProvider } from "react-dnd";
@@ -67,6 +68,7 @@ export default function SessionView() {
           {mainThread ? (
             <MainThreadContextProvider value={mainThread}>
               <Outlet />
+              {new URLSearchParams(location.search).get("appReview") === "1" && <AppReviewPanel />}
               {overlayVisible && (session ? <Overlay /> : <SimpleOverlay />)}
               {!editorEnabled && (session ? <StatusBar /> : <SimpleStatusBar />)}
               <FirefoxPerfAlert />

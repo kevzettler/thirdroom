@@ -1,3 +1,4 @@
+import { recordAppRender } from "../../diagnostics/AppReviewProbe";
 import { getModule } from "../../module/module.common";
 import { RenderStats } from "../renderer.common";
 import { RenderContext, RendererModule } from "../renderer.render";
@@ -39,5 +40,6 @@ export function RenderThreadStatsSystem(ctx: RenderContext) {
   statsBuffer.u32[RenderStats.points] = points;
   statsBuffer.u32[RenderStats.lines] = lines;
 
+  recordAppRender(ctx.elapsed, calls, ctx.isStaleFrame, renderModule.renderer.domElement.width, renderModule.renderer.domElement.height, renderModule.quality);
   renderModule.renderer.info.reset();
 }

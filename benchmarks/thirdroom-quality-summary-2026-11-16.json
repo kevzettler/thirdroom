@@ -1,0 +1,277 @@
+{
+  "measurement": "matched idle worker callbacks; presentation unmeasured",
+  "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36",
+  "playerPosition": [
+    8.82955551147461,
+    0.060001447796821594,
+    -9.569997787475586
+  ],
+  "samples": [
+    {
+      "file": "thirdroom-quality-high-2000x878-2026-11-16.json",
+      "tag": "idle",
+      "dimensions": {
+        "width": 2000,
+        "height": 878
+      },
+      "quality": 2,
+      "seconds": 15.00191015625,
+      "renderCallbacks": 737,
+      "callbackHz": 49.21605389170439,
+      "intervalP99Ms": 50.864990234375,
+      "intervalMaxMs": 73.8701171875,
+      "over33_333": 118,
+      "callbackCpuP99Ms": 2.7600000202655792,
+      "gameTicks": 936,
+      "horizontalDistance": 0.0,
+      "clips": [
+        "Idle"
+      ],
+      "locomotionTicks": 0,
+      "mixerAdvance": 14.987650000005946,
+      "leftLegQuaternionRanges": [
+        0.005568226866205894,
+        0.00175226702468613,
+        0.0019766007874366526,
+        0.0008013712326078171
+      ],
+      "drawCallsRange": [
+        145,
+        145
+      ],
+      "reviewQuality": {
+        "shadows": true,
+        "msaa": true,
+        "postprocessing": true
+      }
+    },
+    {
+      "file": "thirdroom-quality-high-repeat-2000x878-2026-11-16.json",
+      "tag": "idle",
+      "dimensions": {
+        "width": 2000,
+        "height": 878
+      },
+      "quality": 2,
+      "seconds": 15.00093505859375,
+      "renderCallbacks": 745,
+      "callbackHz": 49.71012443092926,
+      "intervalP99Ms": 53.85498046875,
+      "intervalMaxMs": 64.9599609375,
+      "over33_333": 111,
+      "callbackCpuP99Ms": 2.604999989271164,
+      "gameTicks": 938,
+      "horizontalDistance": 0.0,
+      "clips": [
+        "Idle"
+      ],
+      "locomotionTicks": 0,
+      "mixerAdvance": 14.992099999994089,
+      "leftLegQuaternionRanges": [
+        0.005560554544902341,
+        0.0017501370326121618,
+        0.001980380011472674,
+        0.000800868367522467
+      ],
+      "drawCallsRange": [
+        145,
+        145
+      ],
+      "reviewQuality": {
+        "shadows": true,
+        "msaa": true,
+        "postprocessing": true
+      }
+    },
+    {
+      "file": "thirdroom-quality-msaa-post-2000x878-2026-11-16.json",
+      "tag": "idle",
+      "dimensions": {
+        "width": 2000,
+        "height": 878
+      },
+      "quality": 2,
+      "seconds": 15.002860107421874,
+      "renderCallbacks": 739,
+      "callbackHz": 49.396118832023554,
+      "intervalP99Ms": 52.119873046875,
+      "intervalMaxMs": 63.625,
+      "over33_333": 115,
+      "callbackCpuP99Ms": 2.6399999856948853,
+      "gameTicks": 937,
+      "horizontalDistance": 0.0,
+      "clips": [
+        "Idle"
+      ],
+      "locomotionTicks": 0,
+      "mixerAdvance": 14.976655000001188,
+      "leftLegQuaternionRanges": [
+        0.00555882343297992,
+        0.0017484289700593209,
+        0.001978161440858911,
+        0.0008002165007148232
+      ],
+      "drawCallsRange": [
+        145,
+        145
+      ],
+      "reviewQuality": {
+        "shadows": false,
+        "msaa": true,
+        "postprocessing": true
+      }
+    },
+    {
+      "file": "thirdroom-quality-no-msaa-2000x878-2026-11-16.json",
+      "tag": "idle",
+      "dimensions": {
+        "width": 2000,
+        "height": 878
+      },
+      "quality": 2,
+      "seconds": 15.000429931640625,
+      "renderCallbacks": 898,
+      "callbackHz": 59.93267126878132,
+      "intervalP99Ms": 17.775146484375,
+      "intervalMaxMs": 40.044921875,
+      "over33_333": 1,
+      "callbackCpuP99Ms": 2.6299999952316284,
+      "gameTicks": 938,
+      "horizontalDistance": 0.0,
+      "clips": [
+        "Idle"
+      ],
+      "locomotionTicks": 0,
+      "mixerAdvance": 14.992655000001218,
+      "leftLegQuaternionRanges": [
+        0.005556904607289359,
+        0.0017487602127654461,
+        0.0019745522324657594,
+        0.0007990021265348313
+      ],
+      "drawCallsRange": [
+        145,
+        145
+      ],
+      "reviewQuality": {
+        "shadows": true,
+        "msaa": false,
+        "postprocessing": true
+      }
+    },
+    {
+      "file": "thirdroom-quality-no-msaa-2000x878-2026-11-16.json",
+      "tag": "idle",
+      "dimensions": {
+        "width": 2000,
+        "height": 878
+      },
+      "quality": 2,
+      "seconds": 15.001280029296876,
+      "renderCallbacks": 899,
+      "callbackHz": 59.93723241710435,
+      "intervalP99Ms": 22.949951171875,
+      "intervalMaxMs": 38.134765625,
+      "over33_333": 1,
+      "callbackCpuP99Ms": 2.814999997615814,
+      "gameTicks": 932,
+      "horizontalDistance": 0.0,
+      "clips": [
+        "Idle"
+      ],
+      "locomotionTicks": 0,
+      "mixerAdvance": 14.975119999974837,
+      "leftLegQuaternionRanges": [
+        0.005566617321865475,
+        0.0017521079665621248,
+        0.0019731870557642833,
+        0.0008005799030310623
+      ],
+      "drawCallsRange": [
+        145,
+        145
+      ],
+      "reviewQuality": {
+        "shadows": true,
+        "msaa": false,
+        "postprocessing": true
+      }
+    },
+    {
+      "file": "thirdroom-quality-off-2000x878-2026-11-16.json",
+      "tag": "idle",
+      "dimensions": {
+        "width": 2000,
+        "height": 878
+      },
+      "quality": 2,
+      "seconds": 15.001669921875,
+      "renderCallbacks": 900,
+      "callbackHz": 59.998772424135964,
+      "intervalP99Ms": 17.705078125,
+      "intervalMaxMs": 19.440185546875,
+      "over33_333": 0,
+      "callbackCpuP99Ms": 3.2450000047683716,
+      "gameTicks": 935,
+      "horizontalDistance": 0.0,
+      "clips": [
+        "Idle"
+      ],
+      "locomotionTicks": 0,
+      "mixerAdvance": 14.971974999994032,
+      "leftLegQuaternionRanges": [
+        0.00556428965732933,
+        0.0017522568845482478,
+        0.0019739927507287647,
+        0.0008006732265098959
+      ],
+      "drawCallsRange": [
+        131,
+        131
+      ],
+      "reviewQuality": {
+        "shadows": false,
+        "msaa": false,
+        "postprocessing": false
+      }
+    },
+    {
+      "file": "thirdroom-quality-post-only-2000x878-2026-11-16.json",
+      "tag": "idle",
+      "dimensions": {
+        "width": 2000,
+        "height": 878
+      },
+      "quality": 2,
+      "seconds": 15.0007548828125,
+      "renderCallbacks": 900,
+      "callbackHz": 60.0008147183763,
+      "intervalP99Ms": 17.7900390625,
+      "intervalMaxMs": 22.544921875,
+      "over33_333": 0,
+      "callbackCpuP99Ms": 3.3050000071525574,
+      "gameTicks": 931,
+      "horizontalDistance": 0.0,
+      "clips": [
+        "Idle"
+      ],
+      "locomotionTicks": 0,
+      "mixerAdvance": 14.981284999996369,
+      "leftLegQuaternionRanges": [
+        0.005568401843339843,
+        0.001752217524025504,
+        0.0019786633087581634,
+        0.0008015472233651177
+      ],
+      "drawCallsRange": [
+        145,
+        145
+      ],
+      "reviewQuality": {
+        "shadows": false,
+        "msaa": false,
+        "postprocessing": true
+      }
+    }
+  ]
+}

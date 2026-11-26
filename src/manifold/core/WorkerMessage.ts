@@ -5,6 +5,7 @@ export enum WorkerMessageType {
 
 export interface InitializeGameWorkerMessage {
   type: WorkerMessageType.InitializeGameWorker;
+  reviewBuffer?: SharedArrayBuffer;
   renderWorkerMessagePort?: MessagePort;
   renderToGameTripleBufferFlags: Uint8Array;
   mainToGameTripleBufferFlags: Uint8Array;
@@ -14,6 +15,7 @@ export interface InitializeGameWorkerMessage {
 
 export interface InitializeRenderWorkerMessage {
   type: WorkerMessageType.InitializeRenderWorker;
+  reviewBuffer?: SharedArrayBuffer;
   gameWorkerMessageTarget: MessagePort;
   renderToGameTripleBufferFlags: Uint8Array;
   gameToRenderTripleBufferFlags: Uint8Array;

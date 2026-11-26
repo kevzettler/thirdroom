@@ -16,6 +16,7 @@ import { useMainThreadContext } from "./useMainThread";
 import { World } from "../../client/world-client";
 
 export interface WorldLoader {
+  ready: boolean;
   loadAndEnterWorld: (
     world: World,
     options?: {
@@ -45,7 +46,7 @@ function resolveAssetUrl(url: string): string {
 }
 
 export function useWorldLoader(): WorldLoader {
-  const { user } = useAuth();
+  const { user, loading: authLoading } = useAuth();
   const mainThread = useMainThreadContext();
   const setWorld = useSetAtom(worldAtom);
   const signalingUrl = config.signalingUrl || config.backendUrl || "http://localhost:3001";
@@ -138,6 +139,7 @@ export function useWorldLoader(): WorldLoader {
   );
 
   return {
+    ready: !authLoading && !!user,
     loadAndEnterWorld: loadAndEnterWorldCallback,
     exitWorld: exitWorldCallback,
     reloadWorld: reloadWorldCallback,

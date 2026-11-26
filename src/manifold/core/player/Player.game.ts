@@ -3,7 +3,7 @@ import { enableActionMap } from "../input/ActionMappingSystem";
 import { defineModule, getModule, registerMessageHandler } from "../module/module.common";
 import { CharacterControllerActionMap } from "./CharacterController";
 import { createDisposables } from "../utils/createDisposables";
-import { ThirdRoomMessageType } from "../../plugins/thirdroom/thirdroom.common";
+import { ThirdRoomMessageType } from "../../plugins/world-loader/world-loader.common";
 import { CameraRigActionMap } from "./CameraRig";
 import { InputModule } from "../input/input.game";
 

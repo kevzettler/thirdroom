@@ -3,7 +3,7 @@ import { addComponent, defineComponent } from "bitecs";
 import { quat, vec3 } from "gl-matrix";
 
 import { addInteractableComponent, GRAB_DISTANCE } from "../../plugins/interaction/interaction.game";
-import { getSpawnPoints, spawnPointQuery } from "../../plugins/thirdroom/thirdroom.game";
+import { getSpawnPoints, spawnPointQuery } from "../../plugins/world-loader/world-loader.game";
 import { addChild } from "../component/transform";
 import { GameContext } from "../GameTypes";
 import { createNodeFromGLTFURI } from "../gltf/gltf.game";

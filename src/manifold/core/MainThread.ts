@@ -1,3 +1,4 @@
+import { createReviewBuffer } from "./diagnostics/ReviewProbe";
 import { getGPUTier } from "detect-gpu";
 
 import GameWorker from "./GameWorker?worker";
@@ -23,6 +24,7 @@ import { createInputRingBuffer, InputRingBuffer } from "./common/InputRingBuffer
 
 export interface MainContext extends ConsumerThreadContext {
   useOffscreenCanvas: boolean;
+  reviewBuffer?: SharedArrayBuffer;
   mainToGameTripleBufferFlags: Uint8Array;
   gameToMainTripleBufferFlags: Uint8Array;
   canvas: HTMLCanvasElement;
@@ -116,6 +118,7 @@ export async function MainThread(canvas: HTMLCanvasElement) {
         update: () => {},
       };
 
+  const reviewBuffer = new URLSearchParams(location.search).get("manifoldReview") === "1" ? createReviewBuffer() : undefined;
   const inputRingBuffer = createInputRingBuffer();
 
   const gameWorker = new GameWorker();
@@ -142,6 +145,7 @@ export async function MainThread(canvas: HTMLCanvasElement) {
     systems: mainThreadConfig.systems,
     modules: new Map(),
     useOffscreenCanvas,
+    reviewBuffer,
     canvas,
     messageHandlers: new Map(),
     initialGameWorkerState: {},
@@ -187,6 +191,7 @@ export async function MainThread(canvas: HTMLCanvasElement) {
     Thread.Game,
     {
       type: WorkerMessageType.InitializeGameWorker,
+      reviewBuffer,
       renderWorkerMessagePort: useOffscreenCanvas ? interWorkerMessageChannel.port1 : undefined,
       mainToGameTripleBufferFlags,
       gameToMainTripleBufferFlags,
@@ -200,6 +205,7 @@ export async function MainThread(canvas: HTMLCanvasElement) {
     Thread.Render,
     {
       type: WorkerMessageType.InitializeRenderWorker,
+      reviewBuffer,
       gameWorkerMessageTarget: useOffscreenCanvas ? interWorkerMessageChannel.port2 : undefined,
       gameToRenderTripleBufferFlags,
       renderToGameTripleBufferFlags,

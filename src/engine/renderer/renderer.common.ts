@@ -1,3 +1,4 @@
+import { AppReviewQuality } from "../diagnostics/AppReviewQuality";
 import { vec3 } from "gl-matrix";
 
 import { defineObjectBufferSchema, ObjectTripleBuffer } from "../allocator/ObjectBufferView";
@@ -30,6 +31,7 @@ export enum RendererMessageType {
 }
 
 export interface InitializeRendererMessage {
+  appReviewQuality?: AppReviewQuality;
   supportedXRSessionModes: XRSessionMode[] | false;
   canvasTarget?: OffscreenCanvas;
   initialCanvasWidth: number;

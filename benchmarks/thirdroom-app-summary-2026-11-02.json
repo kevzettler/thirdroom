@@ -1,0 +1,179 @@
+{
+  "measurement": "worker callback timings with normal player/animation; presentation unmeasured",
+  "samples": [
+    {
+      "file": "thirdroom-app-1440x788-2026-11-02.json",
+      "tag": "idle",
+      "dimensions": {
+        "width": 1440,
+        "height": 788
+      },
+      "quality": 2,
+      "seconds": 15.0025849609375,
+      "renderCallbacks": 640,
+      "callbackHz": 42.66660198236202,
+      "intervalP99Ms": 65.77490234375,
+      "intervalMaxMs": 83.53515625,
+      "over33_333": 203,
+      "callbackCpuP99Ms": 3.1749999970197678,
+      "gameTicks": 937,
+      "horizontalDistance": 0.0,
+      "clips": [
+        "Idle"
+      ],
+      "locomotionTicks": 0,
+      "mixerAdvance": 14.978090000003604,
+      "leftLegQuaternionRanges": [
+        0.005560224509550293,
+        0.0017493450769342916,
+        0.001978834148079034,
+        0.0008008068136206026
+      ],
+      "drawCallsRange": [
+        137,
+        137
+      ]
+    },
+    {
+      "file": "thirdroom-app-1440x788-2026-11-02.json",
+      "tag": "movement",
+      "dimensions": {
+        "width": 1440,
+        "height": 788
+      },
+      "quality": 2,
+      "seconds": 15.00106494140625,
+      "renderCallbacks": 666,
+      "callbackHz": 44.4471626325832,
+      "intervalP99Ms": 50.929931640625,
+      "intervalMaxMs": 82.275146484375,
+      "over33_333": 180,
+      "callbackCpuP99Ms": 2.75,
+      "gameTicks": 937,
+      "horizontalDistance": 27.460684437405128,
+      "clips": [
+        "Idle",
+        "Walk",
+        "StrafeLeft",
+        "WalkBack",
+        "StrafeRight"
+      ],
+      "locomotionTicks": 877,
+      "mixerAdvance": 14.976999999999947,
+      "leftLegQuaternionRanges": [
+        0.5315123915862052,
+        0.1457625395368415,
+        0.24877297337234527,
+        0.05798689962998538
+      ],
+      "drawCallsRange": [
+        109,
+        154
+      ]
+    },
+    {
+      "file": "thirdroom-app-2000x878-2026-11-02.json",
+      "tag": "idle",
+      "dimensions": {
+        "width": 2000,
+        "height": 878
+      },
+      "quality": 2,
+      "seconds": 15.002514892578125,
+      "renderCallbacks": 467,
+      "callbackHz": 31.223104890854103,
+      "intervalP99Ms": 116.1201171875,
+      "intervalMaxMs": 134.755126953125,
+      "over33_333": 232,
+      "callbackCpuP99Ms": 3.0249999910593033,
+      "gameTicks": 937,
+      "horizontalDistance": 0.0,
+      "clips": [
+        "Idle"
+      ],
+      "locomotionTicks": 0,
+      "mixerAdvance": 14.978024999991021,
+      "leftLegQuaternionRanges": [
+        0.005557408198606256,
+        0.0017488642888034422,
+        0.0019775893697202007,
+        0.0007999591622254165
+      ],
+      "drawCallsRange": [
+        165,
+        165
+      ]
+    },
+    {
+      "file": "thirdroom-app-2000x878-2026-11-02.json",
+      "tag": "idle",
+      "dimensions": {
+        "width": 2000,
+        "height": 878
+      },
+      "quality": 2,
+      "seconds": 15.001945068359374,
+      "renderCallbacks": 470,
+      "callbackHz": 31.309341441737555,
+      "intervalP99Ms": 102.639892578125,
+      "intervalMaxMs": 117.465087890625,
+      "over33_333": 223,
+      "callbackCpuP99Ms": 3.3499999940395355,
+      "gameTicks": 934,
+      "horizontalDistance": 0.0,
+      "clips": [
+        "Idle"
+      ],
+      "locomotionTicks": 0,
+      "mixerAdvance": 14.969994999989922,
+      "leftLegQuaternionRanges": [
+        0.005556955896969307,
+        0.0017483703484658941,
+        0.001981128217301842,
+        0.0007998372545192645
+      ],
+      "drawCallsRange": [
+        165,
+        165
+      ]
+    },
+    {
+      "file": "thirdroom-app-2000x878-2026-11-02.json",
+      "tag": "movement",
+      "dimensions": {
+        "width": 2000,
+        "height": 878
+      },
+      "quality": 2,
+      "seconds": 15.000574951171876,
+      "renderCallbacks": 477,
+      "callbackHz": 31.885843572247545,
+      "intervalP99Ms": 98.365234375,
+      "intervalMaxMs": 126.320068359375,
+      "over33_333": 224,
+      "callbackCpuP99Ms": 3.2749999910593033,
+      "gameTicks": 937,
+      "horizontalDistance": 25.135539553477553,
+      "clips": [
+        "Idle",
+        "Walk",
+        "Unknown",
+        "StrafeLeft",
+        "WalkBack",
+        "StrafeRight"
+      ],
+      "locomotionTicks": 783,
+      "mixerAdvance": 14.99564499999616,
+      "leftLegQuaternionRanges": [
+        0.5315893867281314,
+        0.14556533781085182,
+        0.2495851084196789,
+        0.05775994885704194
+      ],
+      "drawCallsRange": [
+        112,
+        172
+      ]
+    }
+  ]
+}

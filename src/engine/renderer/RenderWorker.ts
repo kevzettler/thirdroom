@@ -1,3 +1,4 @@
+import { attachAppReview } from "../diagnostics/AppReviewProbe";
 import { InitializeRenderWorkerMessage, WorkerMessageType } from "../WorkerMessage";
 import { Message, registerModules, SingleConsumerThreadSharedState, Thread } from "../module/module.common";
 import renderConfig from "./config.render";
@@ -62,6 +63,7 @@ function startRenderWorker(
 async function onInit(
   workerScope: DedicatedWorkerGlobalScope | MessagePort,
   {
+    appReviewBuffer,
     gameWorkerMessageTarget,
     gameToRenderTripleBufferFlags,
     renderToGameTripleBufferFlags,
@@ -70,6 +72,7 @@ async function onInit(
   mockGameWorkerPort?: MockMessagePort,
   singleConsumerThreadSharedState?: SingleConsumerThreadSharedState
 ) {
+  attachAppReview(appReviewBuffer, "render");
   const gameWorkerMessagePort = gameWorkerMessageTarget || mockGameWorkerPort;
 
   function renderWorkerSendMessage<M extends Message<any>>(thread: Thread, message: M, transferList: Transferable[]) {

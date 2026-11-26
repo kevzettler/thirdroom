@@ -1,5 +1,5 @@
-import { ThirdRoomMessageType } from "../../plugins/thirdroom/thirdroom.common";
-import { ThirdRoomModule } from "../../plugins/thirdroom/thirdroom.game";
+import { ThirdRoomMessageType } from "../../plugins/world-loader/world-loader.common";
+import { ThirdRoomModule } from "../../plugins/world-loader/world-loader.game";
 import { moveCursorView } from "../allocator/CursorView";
 import { getReadObjectBufferView } from "../allocator/ObjectBufferView";
 import { FREQ_BIN_COUNT } from "../audio/audio.common";
